@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshBite — Premium Food Market</title>
+  <meta name="description" content="Discover the finest gourmet foods, fresh ingredients, and artisan products delivered to your door.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#" data-page="home">
+      <div class="logo-icon">🍽️</div>
+      <div>
+        <span>FreshBite</span>
+        <span class="logo-sub">Premium Food Market</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#" data-page="home" class="active">Home</a>
+      <a href="#" data-page="shop">Shop</a>
+      <a href="#" data-page="about">About</a>
+    </div>
+
+    <div class="nav-actions">
+      <div class="nav-search-bar">
+        <span>🔍</span>
+        <input type="text" id="nav-search-input" placeholder="Search foods...">
+      </div>
+      <button class="btn-icon" title="Wishlist">🤍</button>
+      <button class="btn-icon cart-badge" id="cart-btn" title="Cart">
+        🛒
+        <span class="badge cart-count" style="display:none">0</span>
+      </button>
+    </div>
+
+    <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#" data-page="home">🏠 Home</a>
+    <a href="#" data-page="shop">🛍️ Shop</a>
+    <a href="#" data-page="about">ℹ️ About</a>
+    <a href="#" data-page="cart">🛒 Cart (<span class="cart-count">0</span>)</a>
+  </div>
+
+  <!-- ===== PAGES ===== -->
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-slider" id="hero-slides">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="hero-counter">
+        <div class="current" id="hero-current">01</div>
+        <div class="line"></div>
+        <div class="total">03</div>
+      </div>
+      <div class="hero-nav">
+        <button class="hero-nav-btn" id="hero-prev">←</button>
+        <div class="hero-dots" id="hero-dots"></div>
+        <button class="hero-nav-btn" id="hero-next">→</button>
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="container">
+        <div class="stat-item">
+          <div class="stat-icon">🚚</div>
+          <div class="stat-text">
+            <div class="label">Free Shipping</div>
+            <div class="sub">Orders over $100</div>
+          </div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-icon">🔒</div>
+          <div class="stat-text">
+            <div class="label">Secure Payment</div>
+            <div class="sub">100% safe</div>
+          </div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-icon">↩️</div>
+          <div class="stat-text">
+            <div class="label">Easy Returns</div>
+            <div class="sub">30-day policy</div>
+          </div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-icon">💬</div>
+          <div class="stat-text">
+            <div class="label">24/7 Support</div>
+            <div class="sub">Always here</div>
+          </div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-icon">👥</div>
+          <div class="stat-text">
+            <div class="label">50K+</div>
+            <div class="sub">Customers</div>
+          </div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-text">
+            <div class="label">4.9★ Rating</div>
+            <div class="sub">Verified reviews</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shop by Category -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-label">Browse</div>
+            <h2 class="section-title">Shop by <span>Category</span></h2>
+          </div>
+          <a href="#" class="view-all-link" data-page="shop">View All →</a>
+        </div>
+        <div class="categories-grid" id="categories-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Sale -->
+    <section style="background: rgba(255,255,255,0.02); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-label">Hot Deals</div>
+            <h2 class="section-title">Top <span>Sale</span></h2>
+          </div>
+          <a href="#" class="view-all-link" data-page="shop">View All →</a>
+        </div>
+        <div class="products-grid" id="top-sale-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Banner -->
+    <section>
+      <div class="featured-banner">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=80" alt="Gourmet Experience" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=80'">
+        <div class="overlay"></div>
+        <div class="content">
+          <span class="tag">🌟 Gourmet Collection</span>
+          <h2>Experience Food<br>Like Never Before</h2>
+          <p>Curated selections from the world's finest producers, delivered fresh to your kitchen.</p>
+          <button class="btn btn-primary btn-lg" data-page="shop">Explore Collection →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-label">Trending Now</div>
+            <h2 class="section-title">Featured <span>Products</span></h2>
+          </div>
+          <a href="#" class="view-all-link" data-page="shop">View All →</a>
+        </div>
+        <div class="products-grid" id="featured-grid">
+          <!-- Rendered by JS -->
+        </div>
+        <div style="text-align:center;margin-top:40px">
+          <button class="btn btn-ghost btn-lg" data-page="shop">View All Products →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-label">Reviews</div>
+            <h2 class="section-title">What Our <span>Customers Say</span></h2>
+          </div>
+        </div>
+        <div class="testimonials-grid" id="testimonials-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-text">
+          <h2>🍽️ Join the FreshBite Family</h2>
+          <p>Get exclusive deals, new arrivals, and gourmet recipes delivered to your inbox.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit" class="btn-subscribe">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+  </div><!-- end home page -->
+
+  <!-- SHOP PAGE -->
+  <div id="page-shop" class="page">
+    <div class="shop-header">
+      <div class="container">
+        <h1>Our <span style="color:var(--primary)">Products</span></h1>
+        <p>Discover our full range of premium food products</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="shop-layout">
+        <!-- Sidebar -->
+        <aside class="shop-sidebar">
+          <div class="filter-section">
+            <h3>Categories</h3>
+            <div id="sidebar-categories">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+          <div class="filter-section">
+            <h3>Price Range</h3>
+            <div class="price-range-inputs">
+              <input type="number" id="min-price" placeholder="Min $" value="0" min="0">
+              <input type="number" id="max-price" placeholder="Max $" value="200" min="0">
+            </div>
+            <button class="btn btn-ghost btn-sm" style="margin-top:12px;width:100%" onclick="applyPriceFilter()">Apply</button>
+          </div>
+          <div class="filter-section">
+            <h3>Dietary</h3>
+            <div class="filter-option"><input type="checkbox" id="f-organic"><label for="f-organic">Organic</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-vegan"><label for="f-vegan">Vegan</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-gluten"><label for="f-gluten">Gluten-Free</label></div>
+            <div class="filter-option"><input type="checkbox" id="f-keto"><label for="f-keto">Keto</label></div>
+          </div>
+          <div class="filter-section">
+            <h3>Rating</h3>
+            <div class="filter-option"><input type="checkbox"><label>⭐⭐⭐⭐⭐ (5 stars)</label></div>
+            <div class="filter-option"><input type="checkbox"><label>⭐⭐⭐⭐ & up</label></div>
+            <div class="filter-option"><input type="checkbox"><label>⭐⭐⭐ & up</label></div>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="shop-main">
+          <!-- Category Tabs -->
+          <div class="category-tabs" id="category-tabs">
+            <!-- Rendered by JS -->
+          </div>
+          <!-- Toolbar -->
+          <div class="shop-toolbar">
+            <span class="results-count" id="results-count">28 products found</span>
+            <div class="toolbar-right">
+              <select class="sort-select" id="sort-select" onchange="applySortFilter(this.value)">
+                <option value="default">Sort: Default</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+                <option value="discount">Best Discount</option>
+                <option value="name">Name A-Z</option>
+              </select>
+              <div class="view-toggle">
+                <button class="view-btn active" title="Grid view">⊞</button>
+                <button class="view-btn" title="List view">☰</button>
+              </div>
+            </div>
+          </div>
+          <!-- Products Grid -->
+          <div class="products-grid" id="shop-products-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </main>
+      </div>
+    </div>
+  </div><!-- end shop page -->
+
+  <!-- PRODUCT DETAIL PAGE -->
+  <div id="page-product" class="page">
+    <div class="product-detail-page">
+      <div class="container" id="product-detail-content">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CART PAGE -->
+  <div id="page-cart" class="page">
+    <div class="cart-page">
+      <div class="container">
+        <h1>Shopping <span style="color:var(--primary)">Cart</span></h1>
+        <div class="cart-layout">
+          <div id="cart-items-container">
+            <!-- Rendered by JS -->
+          </div>
+          <div id="cart-summary-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT PAGE -->
+  <div id="page-checkout" class="page">
+    <div class="checkout-page">
+      <div class="container">
+        <h1>Checkout</h1>
+        <div id="checkout-content">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT PAGE -->
+  <div id="page-about" class="page">
+    <div class="about-page" id="about-content">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="icon">🍽️</div>
+            FreshBite
+          </div>
+          <p>Your premium destination for gourmet foods, fresh produce, and artisan products. Bringing the world's finest flavors to your table since 2020.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">📘</a>
+            <a href="#" class="social-link">📸</a>
+            <a href="#" class="social-link">🐦</a>
+            <a href="#" class="social-link">▶️</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#" data-page="shop">All Products</a></li>
+            <li><a href="#" onclick="navigateTo('shop'); filterByCategory('fresh')">Fresh Produce</a></li>
+            <li><a href="#" onclick="navigateTo('shop'); filterByCategory('bakery')">Bakery</a></li>
+            <li><a href="#" onclick="navigateTo('shop'); filterByCategory('seafood')">Seafood</a></li>
+            <li><a href="#" onclick="navigateTo('shop'); filterByCategory('meat')">Meat & Poultry</a></li>
+            <li><a href="#" onclick="navigateTo('shop'); filterByCategory('dairy')">Dairy & Eggs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Track Your Order</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#" data-page="about">About Us</a></li>
+            <li><a href="#">Our Suppliers</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 FreshBite Premium Food Market. All rights reserved.</p>
+        <div class="payment-icons">
+          <span class="payment-icon">VISA</span>
+          <span class="payment-icon">MC</span>
+          <span class="payment-icon">AMEX</span>
+          <span class="payment-icon">PayPal</span>
+          <span class="payment-icon">Apple Pay</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>🛒 Your Cart (<span class="cart-count">0</span>)</h3>
+      <div class="drawer-close" id="drawer-close">✕</div>
+    </div>
+    <div class="drawer-items" id="drawer-items">
+      <div class="drawer-empty">
+        <div class="icon">🛒</div>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <div class="drawer-total">
+        <span class="label">Total</span>
+        <span class="amount" id="drawer-total-amount">$0.00</span>
+      </div>
+      <div class="drawer-actions">
+        <button class="drawer-view-cart" id="drawer-view-cart">View Cart</button>
+        <button class="drawer-checkout" id="drawer-checkout">Checkout →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Initialize sidebar categories and tabs
+    document.addEventListener('DOMContentLoaded', () => {
+      // Sidebar categories
+      const sidebarCats = document.getElementById('sidebar-categories');
+      if (sidebarCats) {
+        sidebarCats.innerHTML = CATEGORIES.map(cat => {
+          const count = cat.id === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.category === cat.id).length;
+          return `
+            <div class="filter-option" onclick="filterByCategory('${cat.id}'); renderShopPage()">
+              <input type="radio" name="cat-filter" ${cat.id === 'all' ? 'checked' : ''}>
+              <label>${cat.icon} ${cat.name}</label>
+              <span class="count">${count}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Category tabs
+      const catTabs = document.getElementById('category-tabs');
+      if (catTabs) {
+        catTabs.innerHTML = CATEGORIES.map(cat => `
+          <button class="cat-tab ${cat.id === 'all' ? 'active' : ''}" data-cat="${cat.id}" onclick="filterByCategory('${cat.id}')">
+            ${cat.icon} ${cat.name}
+          </button>
+        `).join('');
+      }
+    });
+
+    function applyPriceFilter() {
+      state.shopFilters.minPrice = parseFloat(document.getElementById('min-price').value) || 0;
+      state.shopFilters.maxPrice = parseFloat(document.getElementById('max-price').value) || 200;
+      renderShopPage();
+    }
+
+    function applySortFilter(val) {
+      state.shopFilters.sort = val;
+      renderShopPage();
+    }
+  </script>
+</body>
+</html>
